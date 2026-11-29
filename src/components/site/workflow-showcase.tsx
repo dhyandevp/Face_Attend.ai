@@ -478,40 +478,6 @@ export function WorkflowShowcase() {
                 <ArrowRight className="size-4" />
               </span>
             </button>
-
-            {/* Stage step dots for direct random access */}
-            <nav aria-label="Choose a workflow stage" className="flex items-center gap-1.5 mt-6">
-              {stages.map((stage, idx) => {
-                const selected = idx === activeIndex;
-                return (
-                  <button
-                    key={stage.id}
-                    type="button"
-                    onClick={() => selectStage(idx)}
-                    aria-label={`Go to stage ${idx + 1}: ${stage.name}`}
-                    aria-current={selected ? "true" : undefined}
-                    className="min-w-7 min-h-11 flex items-center justify-center cursor-pointer rounded-full group"
-                  >
-                    <span
-                      className={`h-2 rounded-full transition-all duration-300 ease-out overflow-hidden relative ${
-                        selected
-                          ? "w-8 bg-sky-950/70 border border-sky-400/50"
-                          : "w-2 bg-white/35 group-hover:bg-white/65"
-                      }`}
-                    >
-                      {selected && (
-                        <span
-                          key={`prog-${virtualIndex}`}
-                          className={`absolute inset-0 bg-sky-400 rounded-full origin-left ${
-                            autoPlay && !modalOpen ? "workflow-dot-progress" : "w-full"
-                          }`}
-                        />
-                      )}
-                    </span>
-                  </button>
-                );
-              })}
-            </nav>
           </div>
 
           <p className="visually-hidden" role="status" aria-live="polite">
@@ -525,7 +491,6 @@ export function WorkflowShowcase() {
             <span className="inline-flex items-center rounded-full bg-secondary px-3.5 py-1 text-sm font-semibold text-foreground border border-border/80 tabular-nums">
               Stage {activeIndex + 1} of {count}
             </span>
-            <span>Runs 100% locally on your webcam &amp; CPU</span>
           </div>
 
           <div className="flex items-center gap-2">
